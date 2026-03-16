@@ -1,0 +1,6 @@
+module Null.services
+singleton Theme          1.0 Theme.qml
+singleton WidgetRegistry 1.0 WidgetRegistry.qml
+singleton LayoutStore    1.0 LayoutStore.qml
+singleton SysMonService  1.0 SysMonService.qml
+singleton ProjectStore   1.0 ProjectStore.qml
