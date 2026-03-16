@@ -30,15 +30,15 @@ Item {
     // ── Readers ───────────────────────────────────────────────────────────────
     Process {
         id: getMaster
-        command: ["sh", "-c", "amixer -c 2 sget Master | grep -oP '\\d+(?=%)' | head -1"]
+        command: ["sh", "-c", "wpctl get-volume @DEFAULT_AUDIO_SINK@ | grep -oP '[\\d.]+'"]
         stdout: SplitParser {
-            onRead: function(l) { var v=parseInt(l.trim()); if(!isNaN(v)) root.masterVolume=Math.min(v,100)/100 }
+            onRead: function(l) { var v=parseFloat(l.trim()); if(!isNaN(v)) root.masterVolume=Math.min(v,1.0) }
         }
     }
     Process {
         id: getMasterMute
-        command: ["sh", "-c", "amixer -c 2 sget Master | grep -oE '\\[(on|off)\\]' | head -1"]
-        stdout: SplitParser { onRead: function(l) { root.masterMuted = l.indexOf("off") !== -1 } }
+        command: ["sh", "-c", "wpctl get-volume @DEFAULT_AUDIO_SINK@"]
+        stdout: SplitParser { onRead: function(l) { root.masterMuted = l.indexOf("[MUTED]") !== -1 } }
     }
     Process {
         id: getPCM
@@ -70,12 +70,12 @@ Item {
     // ── Setters ───────────────────────────────────────────────────────────────
     function setMaster(v) {
         root.masterVolume = v
-        setMasterProc.command = ["sh","-c","amixer -c 2 sset Master " + Math.round(v*100) + "%"]
+        setMasterProc.command = ["wpctl", "set-volume", "-l", "1", "@DEFAULT_AUDIO_SINK@", Math.round(v*100)+"%"]
         setMasterProc.running = true
     }
     function toggleMasterMute() {
         root.masterMuted = !root.masterMuted
-        masterMuteProc.command = ["sh","-c","amixer -c 2 sset Master " + (root.masterMuted ? "mute" : "unmute")]
+        masterMuteProc.command = ["wpctl", "set-mute", "@DEFAULT_AUDIO_SINK@", "toggle"]
         masterMuteProc.running = true
     }
     function setPCM(v) {

@@ -11,9 +11,9 @@ QtObject {
     readonly property color text:        "#e8ede8"
     readonly property color textMuted:   "#8a9e8a"
 
-    readonly property color glassBg:     Qt.rgba(1, 1, 1, 0.10)
-    readonly property color glassBgDeep: Qt.rgba(0.078, 0.094, 0.086, 0.82)
-    readonly property color glassBorder: Qt.rgba(1, 1, 1, 0.10)
+    readonly property color glassBg:     Qt.rgba(1, 1, 1, 0.18)
+    readonly property color glassBgDeep: Qt.rgba(0.078, 0.094, 0.086, 0.94)
+    readonly property color glassBorder: Qt.rgba(1, 1, 1, 0.14)
     readonly property real  glassBlur:   10
 
     readonly property int radiusSm: 8

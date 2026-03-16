@@ -61,6 +61,9 @@
             --set FONTCONFIG_FILE "${fontconfig}" \
             --set QT_LOGGING_RULES "qt.network.*=true" \
             --add-flags "-p \$PWD"
+
+          makeWrapper ${qs}/bin/qs $out/bin/null-qs-lock \
+            --add-flags "ipc call lock lock"
         '';
 
       devShells.${system}.default =

@@ -270,7 +270,7 @@ Item {
                 visible:          opacity > 0
                 Behavior on opacity { NumberAnimation { duration: 180 } }
 
-                PowerBtn { icon: "\uE2FA"; onTriggered: lockProc.running = true }
+                PowerBtn { icon: "\uE2FA"; onTriggered: Services.LockService.lock() }
                 PowerBtn { icon: "\uE330"; onTriggered: suspendProc.running = true }
 
                 Rectangle {
@@ -408,7 +408,6 @@ Item {
     Process { id: shutdownProc; running: false; command: ["systemctl", "poweroff"] }
     Process { id: restartProc;  running: false; command: ["systemctl", "reboot"] }
     Process { id: suspendProc;  running: false; command: ["systemctl", "suspend"] }
-    Process { id: lockProc;     running: false; command: ["loginctl", "lock-session"] }
 
     UI.Sidebar {
         anchors { verticalCenter: panel.verticalCenter; right: panel.left; rightMargin: 12 }

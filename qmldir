@@ -1,2 +1,3 @@
 module Null
 DashboardRoot 1.0 DashboardRoot.qml
+PcbBackground 1.0 PcbBackground.qml
